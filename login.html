@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+
+  <label>Username:</label><br>
+  <input type="text" id="user"><br><br>
+
+  <label>Password:</label><br>
+  <input type="password" id="pass"><br><br>
+
+  <button id="btn" onclick="check()">Login</button>
+
+  <p id="err"></p>
+  <p id="tries">Attempts left: 3</p>
+
+  <script>
+    var rightUser = "johnreyhuenda";
+    var rightPass = "1234";
+    var tries = 3;
+
+    function check() {
+      var u = document.getElementById("user").value;
+      var p = document.getElementById("pass").value;
+
+      if (u == rightUser && p == rightPass) {
+        document.getElementById("err").innerHTML = "";
+        document.getElementById("tries").innerHTML = "Welcome!";
+      } else {
+        tries = tries - 1;
+        document.getElementById("err").innerHTML = "Invalid credential";
+        document.getElementById("tries").innerHTML = "Attempts left: " + tries;
+
+        if (tries == 0) {
+          document.getElementById("btn").disabled = true;
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
